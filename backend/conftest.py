@@ -2,6 +2,7 @@ import pytest
 
 from app import app
 
+
 @pytest.fixture
 def client():
     # Klient testowy Flaska: wysyła żądania do aplikacji bez uruchamiania serwera HTTP

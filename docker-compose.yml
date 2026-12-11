@@ -5,10 +5,17 @@ services:
       - "8080:80"          # jedyny port opublikowany na hoście
     depends_on:
       backend:
-        condition: service_healthy            # nginx przy starcie musi znaleźć nazwę backend
+        condition: service_healthy
 
   backend:
     build: ./backend
+    read_only: true               # system plików kontenera tylko do odczytu
+    tmpfs:
+      - /tmp                      # gunicorn potrzebuje zapisywalnego katalogu tymczasowego
+    cap_drop:
+      - ALL                       # odebranie wszystkich uprawnień jądra (capabilities)
+    security_opt:
+      - no-new-privileges:true    # proces nie może zyskać uprawnień (np. przez setuid)
     environment:
       DB_HOST: db
       DB_NAME: ${POSTGRES_DB}
@@ -18,11 +25,11 @@ services:
       db:
         condition: service_healthy
     healthcheck:
+      # w python:3.12-slim nie ma curl - zapytanie wysyła sam Python
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
-      interval: 1m30s
-      timeout: 30s
+      interval: 5s
+      timeout: 3s
       retries: 5
-      start_period: 30s
 
   db:
     image: postgres:16-alpine
