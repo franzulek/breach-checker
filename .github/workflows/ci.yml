@@ -71,14 +71,13 @@ jobs:
       - name: Nazwy obrazów z tego commita
         run: |
           echo "BACKEND_IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/breach-checker-backend:$GITHUB_SHA" >> "$GITHUB_ENV"
-          echo "IMAGE_TAG=$GITHUB_SHA" >> "$GITHUB_ENV"
           echo "FRONTEND_IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/breach-checker-frontend:$GITHUB_SHA" >> "$GITHUB_ENV"
       - name: Logowanie do GHCR
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
       - name: Pobranie obrazów z rejestru
         run: docker compose pull
       - name: Uruchomienie całego projektu
-        run: docker compose up -d --wait
+        run: docker compose up -d --wait --no-build
       - name: Test dymny - zapytania przez frontend, jak z przeglądarki
         run: |
           curl --fail -sS http://localhost:8080/ > /dev/null
@@ -89,4 +88,3 @@ jobs:
       - name: Logi przy błędzie
         if: failure()
         run: docker compose logs
-        

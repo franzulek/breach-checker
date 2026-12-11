@@ -1,11 +1,9 @@
 # Weryfikacja w CI: backend i frontend z obrazów pobranych z rejestru
 services:
   backend:
-    image: ${BACKEND_IMAGE}
+    build: !reset null
+    image: ${BACKEND_IMAGE:?Ustaw BACKEND_IMAGE}
 
   frontend:
-    image: ghcr.io/franzulek/breach-checker-frontend:${IMAGE_TAG}
-    ports:
-      - "8080:80"
-    depends_on:
-      - backend
+    build: !reset null
+    image: ${FRONTEND_IMAGE:?Ustaw FRONTEND_IMAGE}
