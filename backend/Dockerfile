@@ -12,4 +12,4 @@ CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--no-control-socke
 
 FROM python:3.12-slim
 # Łączy obraz w GHCR z repozytorium projektu (uprawnienia pakietu dziedziczone z repozytorium)
-LABEL org.opencontainers.image.source="https://github.com/<login-github>/breach-checker"
+LABEL org.opencontainers.image.source="https://github.com/franzulek/breach-checker"
