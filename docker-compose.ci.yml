@@ -1,9 +1,9 @@
-# Weryfikacja w CI: backend z obrazu pobranego z rejestru zamiast budowania z ./backend
+# Weryfikacja w CI: backend i frontend z obrazów pobranych z rejestru
 services:
   backend:
     image: ${BACKEND_IMAGE}
 
-frontend:
+  frontend:
     image: ghcr.io/franzulek/breach-checker-frontend:${IMAGE_TAG}
     ports:
       - "8080:80"
